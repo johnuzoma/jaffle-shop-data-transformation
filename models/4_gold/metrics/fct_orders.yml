@@ -1,0 +1,26 @@
+models:
+ - name: fct_orders
+   semantic_model:
+     enabled: true
+   agg_time_dimension: ordered_at
+   description: |
+     Order fact table. This table is at the order grain with one row per order.
+   columns:
+     ## entities
+      - name: order_id
+        entity:
+          type: primary
+          name: order_id
+      - name: location_id
+        entity:
+          type: foreign
+          name: location_id
+      - name: customer_id
+        entity:
+          type: foreign
+          name: customer_id
+
+      ## dimensions
+      - name: is_drink_order
+        dimension:
+          type: categorical
