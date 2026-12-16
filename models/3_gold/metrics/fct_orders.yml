@@ -25,16 +25,24 @@ models:
         dimension:
           type: categorical
 
+      - name: ordered_at
+        granularity: day
+        dimension:
+          type: time
+
       ## metrics
     metrics:
       - name: order_total
         description: The total amount for each order including taxes.
+        type: simple
         agg: sum
       - name: order_count
-        expr: 1
+        type: simple
         agg: sum
+        expr: 1
       - name: order_cost
-        description: The cost for each order item. Cost is calculated as a sum of the supply cost for each order item.
+        description: The sum of supply cost for each order item.
+        type: simple
         agg: sum
       - name: "order_gross_profit"
         label: "order_gross_profit"

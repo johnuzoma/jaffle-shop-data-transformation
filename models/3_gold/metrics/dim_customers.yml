@@ -13,6 +13,12 @@ models:
           type: primary
           name: customer_id
       
+      ## dimensions
+      - name: first_ordered_at
+        granularity: day
+        dimension:
+          type: time
+
       - name: last_ordered_at
         dimension:
           type: time
