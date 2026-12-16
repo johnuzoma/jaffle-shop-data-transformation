@@ -1,0 +1,19 @@
+models:
+  - name: dim_customers
+    semantic_model:
+      enabled: true
+    agg_time_dimension: first_ordered_at
+    description: |
+      Customer grain mart.
+    
+    columns: 
+      ## entities
+      - name: customer_id
+        entity:
+          type: primary
+          name: customer_id
+      
+      - name: last_ordered_at
+        dimension:
+          type: time
+        granularity: day

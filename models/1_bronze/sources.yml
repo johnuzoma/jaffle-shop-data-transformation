@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: jaffle_shop
+    schema: 1_bronze
+    tables:
+      - name: customers
+      - name: orders
+      - name: items
+      - name: products
+      - name: supplies 
